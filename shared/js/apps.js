@@ -15,6 +15,7 @@ LogicaLab.apps = [
     gruppo: 'percorrere',
     livello: 1,
     title: 'Trova la strada',
+    breve: 'Trova la strada',
     description: 'Traccia il percorso dall\'entrata all\'uscita. Se sbagli ramo, torna indietro e provane un altro.',
     icon: '🧭',
     fasce: {
@@ -43,6 +44,7 @@ LogicaLab.apps = [
     gruppo: 'percorrere',
     livello: 2,
     title: 'La strada più corta',
+    breve: 'Più corta',
     description: 'All\'uscita si arriva per più strade. Confrontale, trova la più corta e spiega perché lo è.',
     icon: '📏',
     fasce: {
@@ -71,6 +73,7 @@ LogicaLab.apps = [
     gruppo: 'spiegare',
     livello: 1,
     title: 'Guida il robot',
+    breve: 'Guida il robot',
     description: 'Scrivi le istruzioni per far uscire il robot dal labirinto, poi guardalo mentre le esegue.',
     icon: '🤖',
     fasce: {
@@ -99,6 +102,7 @@ LogicaLab.apps = [
     gruppo: 'spiegare',
     livello: 2,
     title: 'Trova gli errori',
+    breve: 'Trova errori',
     description: 'Il programma del robot è già scritto, ma qualcosa non va. Leggilo, provalo e correggilo.',
     icon: '🔎',
     fasce: {
@@ -127,6 +131,7 @@ LogicaLab.apps = [
     gruppo: 'costruire',
     livello: 1,
     title: 'Dal labirinto alla mappa',
+    breve: 'Mappa',
     description: 'Tieni solo i punti che contano, collegali tra loro e usa la mappa che hai costruito.',
     icon: '🗺️',
     fasce: {
@@ -155,6 +160,7 @@ LogicaLab.apps = [
     gruppo: 'costruire',
     livello: 2,
     title: 'Costruisci il labirinto',
+    breve: 'Costruisci',
     description: 'Metti i muri in una griglia quasi vuota e crea un labirinto che rispetti tutte le richieste.',
     icon: '🧱',
     fasce: {
