@@ -1,5 +1,6 @@
 /* Labirinti – registro delle app: lo leggono la pagina iniziale, l'intestazione e la scheda del grado di difficoltà.
    I campi sono quelli di Logica Lab (shared/js/apps.js): `gruppo`, `livello` (ordine nel gruppo), `fasce` (i quattro gradi).
+   Per `breve` (nome sul tassello) e `pubblicata` (data, per «Nuova») valgono le regole del README del nucleo.
    Il nome LogicaLab è quello del codice comune alle suite: non compare nelle pagine. */
 window.LogicaLab = window.LogicaLab || {};
 
@@ -16,6 +17,7 @@ LogicaLab.apps = [
     livello: 1,
     title: 'Trova la strada',
     breve: 'Trova la strada',
+    pubblicata: '2026-12-23',
     description: 'Traccia il percorso dall\'entrata all\'uscita. Se sbagli ramo, torna indietro e provane un altro.',
     icon: '🧭',
     fasce: {
@@ -44,7 +46,8 @@ LogicaLab.apps = [
     gruppo: 'percorrere',
     livello: 2,
     title: 'La strada più corta',
-    breve: 'Più corta',
+    breve: 'Confronta le strade',
+    pubblicata: '2026-12-24',
     description: 'All\'uscita si arriva per più strade. Confrontale, trova la più corta e spiega perché lo è.',
     icon: '📏',
     fasce: {
@@ -74,6 +77,7 @@ LogicaLab.apps = [
     livello: 1,
     title: 'Guida il robot',
     breve: 'Guida il robot',
+    pubblicata: '2026-12-23',
     description: 'Scrivi le istruzioni per far uscire il robot dal labirinto, poi guardalo mentre le esegue.',
     icon: '🤖',
     fasce: {
@@ -103,6 +107,7 @@ LogicaLab.apps = [
     livello: 2,
     title: 'Trova gli errori',
     breve: 'Trova errori',
+    pubblicata: '2026-12-23',
     description: 'Il programma del robot è già scritto, ma qualcosa non va. Leggilo, provalo e correggilo.',
     icon: '🔎',
     fasce: {
@@ -131,7 +136,8 @@ LogicaLab.apps = [
     gruppo: 'costruire',
     livello: 1,
     title: 'Dal labirinto alla mappa',
-    breve: 'Mappa',
+    breve: 'Disegna la mappa',
+    pubblicata: '2026-12-24',
     description: 'Tieni solo i punti che contano, collegali tra loro e usa la mappa che hai costruito.',
     icon: '🗺️',
     fasce: {
@@ -160,7 +166,8 @@ LogicaLab.apps = [
     gruppo: 'costruire',
     livello: 2,
     title: 'Costruisci il labirinto',
-    breve: 'Costruisci',
+    breve: 'Costruisci il labirinto',
+    pubblicata: '2026-12-24',
     description: 'Metti i muri in una griglia quasi vuota e crea un labirinto che rispetti tutte le richieste.',
     icon: '🧱',
     fasce: {
