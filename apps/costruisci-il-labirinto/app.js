@@ -303,11 +303,14 @@ function aiuto() {
 }
 function chiediSoluzione() {
   if (finito) return;
-  const box = document.createElement('div');
-  box.className = 'stack';
-  box.innerHTML = '<p>Vuoi vedere un labirinto possibile? Questo schema finisce qui e non conta come risolto. Con «Ricomincia» potrai riprovarlo; se preferisci, continua a provare.</p>' +
-    '<div class="row"><button type="button" class="btn btn--primary">Continuo a provare</button><button type="button" class="btn">Sì, mostra la soluzione</button></div>';
-  const d = LL.ui.dialog('Mostra la soluzione', box), [no, si] = box.querySelectorAll('button');
+  const no = document.createElement('button'), si = document.createElement('button');
+  no.type = si.type = 'button';
+  no.className = 'btn btn--primary'; no.textContent = 'Continuo a provare';
+  si.className = 'btn'; si.textContent = 'Sì, mostra la soluzione';
+  const d = LL.ui.dialog('Mostra la soluzione', null, {
+    spiega: 'Vuoi vedere un labirinto possibile? Questo schema finisce qui e non conta come risolto. Con «Ricomincia» potrai riprovarlo; se preferisci, continua a provare.',
+    pulsanti: [si, no], primo: no, conferma: true
+  });
   no.addEventListener('click', () => d.close());
   si.addEventListener('click', () => {
     d.close(); dici('');
