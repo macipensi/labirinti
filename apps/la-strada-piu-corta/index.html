@@ -41,16 +41,16 @@
         </div>
         <div id="voce" class="solo-voce" aria-live="polite"></div>
         <div class="conteggio">
-          <p id="passi"></p>
+          <p id="passi" data-pausa="nascondi"></p>
           <button id="btn-altra" type="button" class="btn">Traccia un'altra strada</button>
         </div>
-        <p id="stato" class="stato" role="status" aria-live="polite"></p>
+        <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
         <div id="scelta">
           <h2 id="titolo-strade">Le strade che hai trovato</h2>
-          <div id="strade" class="strade" role="group" aria-labelledby="titolo-strade"></div>
+          <div id="strade" data-pausa="nascondi" class="strade" role="group" aria-labelledby="titolo-strade"></div>
           <button id="btn-corta" type="button" class="btn btn--primary">Questa è la più corta</button>
         </div>
-        <div id="domanda" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
+        <div id="domanda" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
         <div class="topbar">
           <label for="level">Grado di difficoltà:</label>
           <select id="level" class="btn"></select>

@@ -39,6 +39,11 @@ File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucle
 - Il patto della Leggenda conta solo le sessioni della lezione in corso.
 - «Copia i dati della lezione» non contiene ancora le prove di Labirinti: le app non chiamano `LogicaLab.misure`.
 
+## Pausa tra due schemi
+
+Con «Cambia schema», cambio di grado e numero dello schema ogni app chiama `nuovo()`, che usa `LogicaLab.pausa` del nucleo (1 secondo di vuoto). Apertura, ripresa e «Ricomincia» usano `apri()`, senza pausa.
+Un elemento nuovo che riguarda lo schema e sta fuori da `#board-wrap` va segnato con `data-pausa="nascondi"`.
+
 ## Prova in locale
 
 Basta aprire `index.html` nel browser. I controlli sul motore: `node shared/js/labirinto.test.js`, `node shared/js/robot.test.js`, `node shared/js/errori.test.js`, `node shared/js/corta.test.js`, `node shared/js/grafo.test.js` e `node shared/js/costruisci.test.js` (con il nome di un grado in fondo controlla solo quello).

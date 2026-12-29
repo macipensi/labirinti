@@ -47,6 +47,13 @@ function apri(g, num, salvato) {
   dici('');
   tutto();
 }
+/* Passa a uno schema nuovo, dopo la pausa comune (layout.js, nel nucleo). All'apertura, alla ripresa e con «Ricomincia» si usa apri().
+   Ciò che riguarda lo schema di prima e sta fuori da #board-wrap ha data-pausa="nascondi" in index.html. */
+function nuovo(grado, numero) {
+  fermaTimer(); disegnaProgramma();   // il robot si ferma e «Ferma» torna «Avvia»
+  $('numero').value = numero;   // come il grado, mostra subito quello nuovo
+  LL.pausa(() => apri(grado, numero));
+}
 /* Ricomincia lo stesso schema. Se era già stato contato nella sessione non si conta due volte. */
 function ricomincia() {
   const r = registrato;
@@ -324,17 +331,17 @@ $('btn-undo').addEventListener('click', annulla);
 $('btn-restart').addEventListener('click', ricomincia);
 $('btn-hint').addEventListener('click', aiuto);
 $('btn-reveal').addEventListener('click', chiediSoluzione);
-$('btn-new').addEventListener('click', () => apri(lab.grado, aCaso()));
+$('btn-new').addEventListener('click', () => nuovo(lab.grado, aCaso()));
 $('modulo').addEventListener('submit', ev => {
   ev.preventDefault();
   const n = Number($('numero').value.trim());
-  if (numeroValido(n)) apri(lab.grado, n);
+  if (numeroValido(n)) nuovo(lab.grado, n);
   else di('info', 'Scrivi un numero intero da 1 a ' + E.MAX_NUMERO + '.');
 });
 
 /* ---------- Avvio ---------- */
 $('level').innerHTML = Object.keys(E.GRADI).map(g => `<option value="${g}">${E.GRADI[g].nome}</option>`).join('');
-$('level').addEventListener('change', () => apri($('level').value, aCaso()));
+$('level').addEventListener('change', () => nuovo($('level').value, aCaso()));
 function riga() { LL.sessionUI.renderLine($('progress')); }
 LL.session.mountPanel($('pane-ses'));
 document.addEventListener('logicalab:session', riga);

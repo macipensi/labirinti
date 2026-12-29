@@ -43,14 +43,14 @@
         <div id="voce" class="solo-voce" aria-live="polite"></div>
         <div class="lavoro">
           <h2 id="titolo-richieste">Il labirinto deve essere così</h2>
-          <ul id="richieste" class="richieste" aria-labelledby="titolo-richieste"></ul>
-          <p id="legenda" class="legenda" hidden><span><i class="campione campione--giro"></i> in un giro chiuso</span> <span><i class="campione campione--chiusa"></i> non ci si arriva</span></p>
+          <ul id="richieste" data-pausa="nascondi" class="richieste" aria-labelledby="titolo-richieste"></ul>
+          <p id="legenda" data-pausa="nascondi" class="legenda" hidden><span><i class="campione campione--giro"></i> in un giro chiuso</span> <span><i class="campione campione--chiusa"></i> non ci si arriva</span></p>
           <div id="fase" class="fase">
-            <p id="conta"></p>
+            <p id="conta" data-pausa="nascondi"></p>
             <button id="btn-pronto" type="button" class="btn btn--primary">Controlla il labirinto</button>
           </div>
         </div>
-        <p id="stato" class="stato" role="status" aria-live="polite"></p>
+        <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
         <div class="topbar">
           <label for="level">Grado di difficoltà:</label>
           <select id="level" class="btn"></select>

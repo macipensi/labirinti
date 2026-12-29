@@ -48,12 +48,12 @@
           </div>
         </div>
         <div id="voce" class="solo-voce" aria-live="polite"></div>
-        <div id="fase" class="fase">
+        <div id="fase" data-pausa="nascondi" class="fase">
           <p id="consegna"></p>
           <button id="btn-pronto" type="button" class="btn btn--primary"></button>
         </div>
-        <p id="stato" class="stato" role="status" aria-live="polite"></p>
-        <div id="domanda" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
+        <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
+        <div id="domanda" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
         <div class="topbar">
           <label for="level">Grado di difficoltà:</label>
           <select id="level" class="btn"></select>
