@@ -25,9 +25,19 @@ shared/js/*.test.js         controlli sui sei motori
 
 ## Parti comuni: il nucleo
 
-Testata, sessioni, Resoconto, «Personalizza», «Come si usa», impostazioni, temi e caratteri stanno nel repo [`nucleo`](https://github.com/prof-pedrelli/nucleo)
+Testata, sessioni, lezione, resoconto di sessione, «Personalizza», «Come si usa», impostazioni, temi e caratteri stanno nel repo [`nucleo`](https://github.com/prof-pedrelli/nucleo)
 e le pagine li caricano da `https://prof-pedrelli.github.io/nucleo/v1/`. **Si modificano solo là**, anche dove questo file dice ancora `shared/js/…` o `shared/css/…`.
 L'identità della suite è in `shared/js/suite.js`.
+
+## Lezione
+
+Dal 29 dicembre 2026 Labirinti usa la lezione **comune a tutte le suite**: una chiave, un avatar, una chiusura («Concludi lezione»), un resoconto di lezione.
+File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucleo, «Lezione comune»](https://github.com/prof-pedrelli/nucleo#lezione-comune). Qui ci sono solo `lezioneComune: true` in `suite.js` e i file caricati nelle pagine.
+
+- La `chiave` resta `labirinti`: sessioni, partite e impostazioni della suite sono ancora separate. Alla prima apertura dopo il passaggio si cancellano sessioni e partite di prima; le impostazioni restano.
+- Un'app nuova carica gli stessi file, nello stesso ordine, e prima di essere pubblicata ha la sua sigla in `suite-elenco.js`, nel nucleo.
+- Il patto della Leggenda conta solo le sessioni della lezione in corso.
+- «Copia i dati della lezione» non contiene ancora le prove di Labirinti: le app non chiamano `LogicaLab.misure`.
 
 ## Prova in locale
 

@@ -6,6 +6,7 @@ LogicaLab.suite = {
   motto: 'trovare, spiegare e costruire percorsi',
   chiave: 'labirinti',
   chiaveFile: 'labirinti',
+  lezioneComune: true,          // la lezione è una sola per tutte le suite (README del nucleo, «Lezione comune»)
   logo: null,
   esempio: { titolo: 'Guida il robot', pulsante: 'Avvia' }
 };
