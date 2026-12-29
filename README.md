@@ -46,6 +46,7 @@ GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a bra
 - Impresa (10 × 10, una tappa) e Leggenda (12 × 12, tre tappe): ci sono più strade, ma una sola tocca tutte le tappe senza ripassare sulla stessa casella.
 - La Leggenda si apre con il patto comune alle suite: una sessione con l'obiettivo raggiunto, 10 prove Impresa risolte, un obiettivo nella sessione in corso.
 - Tre aiuti graduali (la strada va bene?, quale bivio, da che parte); dopo il terzo si sblocca «Mostra la soluzione».
+- Sullo schema non ci sono scritte: l'entrata è un anello, l'uscita un bersaglio su una casella a scacchi, nei colori del tema (`simbolo` e `scacchi` in `mappa-traccia.js`, quindi anche in «La strada più corta»). Chi usa un lettore di schermo sente le due posizioni nel nome della mappa.
 
 ## La strada più corta
 

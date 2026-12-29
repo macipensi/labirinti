@@ -109,7 +109,7 @@ function disegnaMappa() {
     }).join(''),
     sopra: (x, y, linea) => lab.fango.map(c => `<text x="${x(c) - .4}" y="${y(c) - .13}" font-size=".32" style="fill:var(--text)">${C.FANGO}</text>`).join('') +
       (!quesito || svelato ? '' : `<path d="${linea(quesito.tratto)}" fill="none" stroke="var(--hint)" stroke-width=".18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".2 .28"/>` +
-        [quesito.da, quesito.al].map(c => `<circle cx="${x(c)}" cy="${y(c)}" r=".38" fill="var(--surface)" stroke="var(--hint)" stroke-width=".11"/>`).join(''))
+        [quesito.da, quesito.al].map(c => `<circle cx="${x(c)}" cy="${y(c)}" ${c === lab.entrata || c === lab.uscita ? 'r=".44" fill="none"' : 'r=".38" fill="var(--surface)"'} stroke="var(--hint)" stroke-width=".11"/>`).join(''))
   });
   mappa.setAttribute('data-finito', finito);
   $('passi').textContent = 'Passi: ' + lunga(percorso);

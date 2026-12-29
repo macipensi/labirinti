@@ -5,6 +5,20 @@ window.MappaTraccia = (function () {
 
 function nome(n, c) { return 'riga ' + (Math.floor(c / n) + 1) + ', colonna ' + (c % n + 1); }
 
+/* Entrata e uscita si riconoscono da un simbolo nella casella, senza scritte: un anello e un bersaglio, nel colore del tema.
+   `qui` = la strada finisce su questa casella: dentro resta il posto per il punto blu, che disegna() mette sopra a tutto, più piccolo del solito. */
+function simbolo(x, y, arrivo, qui) {
+  const cerchio = (r, stile) => `<circle cx="${x}" cy="${y}" r="${r}" ${stile}/>`;
+  return cerchio(arrivo ? .34 : .33, 'fill="var(--surface)" stroke="var(--brand)" stroke-width=".09"') +
+    (arrivo && !qui ? cerchio(.19, 'fill="none" stroke="var(--brand)" stroke-width=".08"') + cerchio(.07, 'fill="var(--brand)"') : '');
+}
+/* Lo sfondo della casella di arrivo: scacchi 4 × 4, appena distinguibili (k, r = colonna e riga). */
+function scacchi(k, r) {
+  let d = '';
+  for (let i = 0; i < 16; i++) if ((i + (i >> 2)) % 2 === 0) d += `M${k + i % 4 / 4} ${r + (i >> 2) / 4}h.25v.25h-.25z`;
+  return `<path d="${d}" fill="var(--brand)" opacity=".2"/>`;
+}
+
 /* La mappa dentro `mappa`; `voce` è l'elemento nascosto che la racconta a parole. `app` contiene:
    lab() e percorso()   schema e strada tracciata adesso
    fermo()              vero se adesso non si può tracciare
@@ -19,13 +33,14 @@ function nome(n, c) { return 'riga ' + (Math.floor(c / n) + 1) + ', colonna ' + 
 function crea(mappa, voce, app) {
   /* Durante il gesto i messaggi aspettano: sul telefono la pagina scorre per mostrarli e sposterebbe lo schema sotto il dito. */
   let gesto = null, inAttesa = null;
+  const etichetta = mappa.getAttribute('aria-label');   // disegna() vi aggiunge dove sono entrata e uscita
   function quando(f) { if (gesto) inAttesa = f; else f(); }
   function libera() { if (inAttesa) { const f = inAttesa; inAttesa = null; f(); } }
 
   function racconta() {
     const lab = app.lab(), n = lab.n, c = app.percorso().at(-1);
     const d = lab.aperte[c].map(x => x === c - n ? 'su' : x === c + n ? 'giù' : x === c + 1 ? 'destra' : 'sinistra');
-    voce.textContent = 'Sei in ' + nome(n, c) + app.nota(c) + (c === lab.uscita ? ', uscita.' : '. Aperto verso: ' + d.join(', ') + '.');
+    voce.textContent = 'Sei in ' + nome(n, c) + (c === lab.entrata ? ', entrata' : c === lab.uscita ? ', uscita' : '') + app.nota(c) + '.' + (c === lab.uscita ? '' : ' Aperto verso: ' + d.join(', ') + '.');
   }
 
   /* ---------- Disegno ----------
@@ -42,13 +57,11 @@ function crea(mappa, voce, app) {
       if (k < n - 1 && !lab.aperte[c].includes(c + 1)) muri += `M${k + 1} ${r}v1`;
       if (r < n - 1 && !lab.aperte[c].includes(c + n)) muri += `M${k} ${r + 1}h1`;
     }
-    const e = lab.entrata, u = lab.uscita % n, f = Math.max(.34, n * .042), q = f / .34;   // f = grandezza delle scritte: cresce con la griglia, così si leggono anche sul telefono
+    const e = lab.entrata, u = lab.uscita % n;
     muri += `M${e} 0H0V${n}H${u}M${u + 1} ${n}H${n}V0H${e + 1}`;
-    const testo = (k, yy, t) => k > n - 2 ? `<text x="${k + .5 - .4 * q}" y="${yy}" font-size="${f}" text-anchor="end">${t}</text>` : `<text x="${k + .5 + .4 * q}" y="${yy}" font-size="${f}">${t}</text>`;
-    const freccia = (k, yy) => `<path d="M${k + .5} ${yy}v${.34 * q}m${-.15 * q} ${-.15 * q}l${.15 * q} ${.15 * q}l${.15 * q} ${-.15 * q}" fill="none" stroke="var(--text-soft)" stroke-width=".07" stroke-linecap="round" stroke-linejoin="round"/>`;
     const testa = percorso.at(-1), inStrada = new Set(percorso);
     let s = `<rect width="${n}" height="${n}" fill="var(--surface)"/>`;
-    s += `<rect x="${u}" y="${n - 1}" width="1" height="1" fill="var(--ok-soft)"/>`;
+    s += scacchi(u, n - 1) + `<circle cx="${x(lab.uscita)}" cy="${y(lab.uscita)}" r=".43" fill="var(--surface)"/>`;   // l'alone sta sotto gli aiuti, il bersaglio sopra
     if (v.sotto) s += v.sotto(x, y, linea);
     if (faro !== null) s += `<circle cx="${x(faro)}" cy="${y(faro)}" r=".44" fill="var(--hint-soft)" stroke="var(--hint)" stroke-width=".06" stroke-dasharray=".14 .1"/>`;
     if (meta !== null) s += `<rect x="${x(meta) - .4}" y="${y(meta) - .4}" width=".8" height=".8" rx=".15" fill="var(--hint-soft)" stroke="var(--hint)" stroke-width=".06"/>`;
@@ -56,6 +69,7 @@ function crea(mappa, voce, app) {
     s += `<path d="${linea(percorso)}" fill="none" stroke="var(--brand)" stroke-width=".3" stroke-linecap="round" stroke-linejoin="round"/>`;
     if (v.soluzione) s += `<path d="${linea(v.soluzione)}" fill="none" stroke="var(--hint)" stroke-width=".1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".18 .2"/>`;
     s += `<path d="${muri}" fill="none" stroke="var(--text)" stroke-width="${n > 6 ? .11 : .09}" stroke-linecap="round"/>`;
+    s += simbolo(x(e), y(e), false, testa === e) + simbolo(x(lab.uscita), y(lab.uscita), true, testa === lab.uscita);
     lab.tappe.forEach(c => {
       const fatta = inStrada.has(c);
       s += `<circle cx="${x(c)}" cy="${y(c)}" r=".33" fill="var(${fatta ? '--ok-text' : '--ok-soft'})" stroke="var(--ok-text)" stroke-width=".08"/>`;
@@ -64,10 +78,10 @@ function crea(mappa, voce, app) {
     });
     if (v.sopra) s += v.sopra(x, y, linea);
     v.segni.forEach(c => { s += `<rect x="${x(c) - .15}" y="${y(c) - .15}" width=".3" height=".3" rx=".04" transform="rotate(45 ${x(c)} ${y(c)})" fill="var(--hint)" stroke="var(--surface)" stroke-width=".05"/>`; });
-    if (cambio !== null) s += `<circle cx="${x(cambio)}" cy="${y(cambio)}" r=".38" fill="none" stroke="var(--hint)" stroke-width=".09"/>`;
-    s += `<circle cx="${x(testa)}" cy="${y(testa)}" r="${lab.tappe.includes(testa) ? .4 : .27}" fill="${lab.tappe.includes(testa) ? 'none' : 'var(--brand)'}" stroke="var(${lab.tappe.includes(testa) ? '--brand' : '--surface'})" stroke-width="${lab.tappe.includes(testa) ? .1 : .07}"/>`;
-    s += freccia(e, -.12 - .34 * q) + testo(e, -.17 * q, 'Entrata') + freccia(u, n + .14) + testo(u, n + .08 + .34 * q, 'Uscita');
-    mappa.setAttribute('viewBox', `-.15 ${-.2 - .4 * q} ${n + .3} ${n + .4 + .8 * q}`);
+    if (cambio !== null) s += `<circle cx="${x(cambio)}" cy="${y(cambio)}" r="${cambio === e || cambio === lab.uscita ? .44 : .38}" fill="none" stroke="var(--hint)" stroke-width=".09"/>`;
+    s += testa === e || testa === lab.uscita ? `<circle cx="${x(testa)}" cy="${y(testa)}" r=".2" fill="var(--brand)"/>` : `<circle cx="${x(testa)}" cy="${y(testa)}" r="${lab.tappe.includes(testa) ? .4 : .27}" fill="${lab.tappe.includes(testa) ? 'none' : 'var(--brand)'}" stroke="var(${lab.tappe.includes(testa) ? '--brand' : '--surface'})" stroke-width="${lab.tappe.includes(testa) ? .1 : .07}"/>`;
+    mappa.setAttribute('viewBox', `-.15 -.15 ${n + .3} ${n + .3}`);
+    mappa.setAttribute('aria-label', etichetta + ' Entrata: ' + nome(n, e) + '. Uscita: ' + nome(n, lab.uscita) + '.');
     mappa.innerHTML = s;
   }
 
