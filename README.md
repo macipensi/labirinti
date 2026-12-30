@@ -25,14 +25,14 @@ shared/js/*.test.js         controlli sui sei motori
 
 ## Parti comuni: il nucleo
 
-Testata, sessioni, lezione, resoconto di sessione, «Personalizza», «Come si usa», impostazioni, temi e caratteri stanno nel repo [`nucleo`](https://github.com/prof-pedrelli/nucleo)
-e le pagine li caricano da `https://prof-pedrelli.github.io/nucleo/v1/`. **Si modificano solo là**, anche dove questo file dice ancora `shared/js/…` o `shared/css/…`.
+Testata, sessioni, lezione, resoconto di sessione, «Personalizza», «Come si usa», impostazioni, temi e caratteri stanno nel repo [`nucleo`](https://github.com/macipensi/nucleo)
+e le pagine li caricano da `https://macipensi.github.io/nucleo/v1/`. **Si modificano solo là**, anche dove questo file dice ancora `shared/js/…` o `shared/css/…`.
 L'identità della suite è in `shared/js/suite.js`.
 
 ## Lezione
 
 Dal 29 dicembre 2026 Labirinti usa la lezione **comune a tutte le suite**: una chiave, un avatar, una chiusura («Concludi lezione»), un resoconto di lezione.
-File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucleo, «Lezione comune»](https://github.com/prof-pedrelli/nucleo#lezione-comune). Qui ci sono solo `lezioneComune: true` in `suite.js` e i file caricati nelle pagine.
+File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucleo, «Lezione comune»](https://github.com/macipensi/nucleo#lezione-comune). Qui ci sono solo `lezioneComune: true` in `suite.js` e i file caricati nelle pagine.
 
 - La `chiave` resta `labirinti`: sessioni, partite e impostazioni della suite sono ancora separate. Alla prima apertura dopo il passaggio si cancellano sessioni e partite di prima; le impostazioni restano.
 - Un'app nuova carica gli stessi file, nello stesso ordine, e prima di essere pubblicata ha la sua sigla in `suite-elenco.js`, nel nucleo.
@@ -52,7 +52,7 @@ Basta aprire `index.html` nel browser. I controlli sul motore: `node shared/js/l
 
 GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a branch», ramo `main`, cartella `/ (root)`. Il sito si aggiorna da solo a ogni modifica di `main`. Il file vuoto `.nojekyll` fa pubblicare la cartella così com'è.
 
-**Sito:** https://prof-pedrelli.github.io/labirinti/ (con un account GitHub gratuito il repository deve restare pubblico).
+**Sito:** https://macipensi.github.io/labirinti/ (con un account GitHub gratuito il repository deve restare pubblico).
 
 ## Trova la strada
 
@@ -119,7 +119,7 @@ GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a bra
 
 ## Carico ed esercizi
 
-I criteri comuni alle suite stanno in [`metaprogetto01/didattica/carico-ed-esercizi.md`](https://github.com/prof-pedrelli/metaprogetto01/blob/main/didattica/carico-ed-esercizi.md) (repo privato): leggerlo prima di progettare una prova, senza copiarlo qui.
+I criteri comuni alle suite stanno in [`metaprogetto01/didattica/carico-ed-esercizi.md`](https://github.com/macipensi/metaprogetto01/blob/main/didattica/carico-ed-esercizi.md) (repo privato): leggerlo prima di progettare una prova, senza copiarlo qui.
 
 - **App:** dichiara che cos'è una mossa e quali sono i vincoli (o perché le misure non si applicano).
 - **Prova:** ha i propri valori di Volume, Coordinazione, Spunti e Catena.
