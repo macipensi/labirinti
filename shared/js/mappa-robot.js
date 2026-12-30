@@ -46,6 +46,7 @@ function crea(svg, voce) {
     let h = `<rect width="${n}" height="${n}" fill="var(--surface)"/>`;
     h += `<rect x="${u % n}" y="${Math.floor(u / n)}" width="1" height="1" fill="var(--ok-soft)"/>`;
     h += `<path transform="translate(${X(u)} ${Y(u)}) rotate(${lab.lato * 90})" d="M0 -.22V-.72M-.17 -.55L0 -.72L.17 -.55" fill="none" stroke="var(--ok-text)" stroke-width=".09" stroke-linecap="round" stroke-linejoin="round"/>`;
+    h += `<path d="${Array.from({ length: n - 1 }, (_, i) => `M${i + 1} 0V${n}M0 ${i + 1}H${n}`).join('')}" fill="none" stroke="var(--text)" stroke-opacity=".26" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
     if (meta !== null) h += `<rect x="${X(meta) - .43}" y="${Y(meta) - .43}" width=".86" height=".86" rx=".14" fill="var(--hint-soft)" stroke="var(--hint)" stroke-width=".05"/>`;
     if (cerchio !== null) h += `<circle cx="${X(cerchio)}" cy="${Y(cerchio)}" r=".4" fill="var(--hint-soft)" stroke="var(--hint)" stroke-width=".06" stroke-dasharray=".14 .1"/>`;
     h += `<circle cx="${X(lab.partenza)}" cy="${Y(lab.partenza)}" r=".42" fill="none" stroke="var(--control-line)" stroke-width=".035" stroke-dasharray=".08 .08"/>`;
