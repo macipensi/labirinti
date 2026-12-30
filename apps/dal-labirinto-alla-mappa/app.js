@@ -142,6 +142,7 @@ function disegnaLabirinto() {
   muri += `M${e} 0H0V${n}H${u}M${u + 1} ${n}H${n}V0H${e + 1}`;
   const nomi = s.fase !== 'punti', punti = [lab.entrata, lab.uscita].concat(s.punti);
   let d = `<rect width="${n}" height="${n}" fill="var(--surface)"/>`;
+  d += `<path d="${Array.from({ length: n - 1 }, (_, i) => `M${i + 1} 0V${n}M0 ${i + 1}H${n}`).join('')}" fill="none" stroke="var(--text)" stroke-opacity=".26" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
   if (grado().corridoi || finito) s.fatti.filter(k => lab.via[k]).forEach(k => {
     d += `<path d="${linea(lab.via[k])}" fill="none" stroke="var(--brand-line)" stroke-width=".26" stroke-linecap="round" stroke-linejoin="round"/>`;
   });

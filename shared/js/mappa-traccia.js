@@ -63,6 +63,7 @@ function crea(mappa, voce, app) {
     let s = `<rect width="${n}" height="${n}" fill="var(--surface)"/>`;
     s += scacchi(u, n - 1) + `<circle cx="${x(lab.uscita)}" cy="${y(lab.uscita)}" r=".43" fill="var(--surface)"/>`;   // l'alone sta sotto gli aiuti, il bersaglio sopra
     if (v.sotto) s += v.sotto(x, y, linea);
+    s += `<path d="${Array.from({ length: n - 1 }, (_, i) => `M${i + 1} 0V${n}M0 ${i + 1}H${n}`).join('')}" fill="none" stroke="var(--text)" stroke-opacity=".26" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
     if (faro !== null) s += `<circle cx="${x(faro)}" cy="${y(faro)}" r=".44" fill="var(--hint-soft)" stroke="var(--hint)" stroke-width=".06" stroke-dasharray=".14 .1"/>`;
     if (meta !== null) s += `<rect x="${x(meta) - .4}" y="${y(meta) - .4}" width=".8" height=".8" rx=".15" fill="var(--hint-soft)" stroke="var(--hint)" stroke-width=".06"/>`;
     if (v.puntini) v.puntini.forEach(c => { if (!inStrada.has(c)) s += `<circle cx="${x(c)}" cy="${y(c)}" r=".09" fill="var(--brand)" opacity=".55"/>`; });
