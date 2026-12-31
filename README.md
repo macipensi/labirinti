@@ -39,6 +39,15 @@ File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucle
 - Il patto della Leggenda conta solo le sessioni della lezione in corso.
 - «Copia i dati della lezione» non contiene ancora le prove di Labirinti: le app non chiamano `LogicaLab.misure`.
 
+## Colonna di destra
+
+Sul PC (sopra gli 860 px) la suite usa il nuovo ordine della colonna di destra del nucleo (`colonna: true` in `suite.js`, [README del nucleo](https://github.com/macipensi/nucleo#colonna-di-destra-nuovo-ordine)).
+Dall'alto: il pulsante che decide o esegue (`data-colonna="decisione"`), lo stato e il lavoro (`data-colonna="stato"`), Annulla, Ricomincia e Fornisci aiuto, poi Mostra la soluzione e Cambia schema. Sul telefono non cambia nulla.
+
+- Un elemento spostato esce da `.game-col` e dal suo contenitore: se l'app nasconde il contenitore, deve nascondere anche lui (`#btn-corta`, `#btn-pronto`).
+- In «Guida il robot» i tasti valgono nella scheda dello schema e nei primi due gruppi della colonna.
+- Gli adattamenti di stile sono in `shared/css/colonna.css`, caricato da tutte le app: un'app nuova lo carica anche lei.
+
 ## Pausa tra due schemi
 
 Con «Cambia schema», cambio di grado e numero dello schema ogni app chiama `nuovo()`, che usa `LogicaLab.pausa` del nucleo (1 secondo di vuoto). Apertura, ripresa e «Ricomincia» usano `apri()`, senza pausa.

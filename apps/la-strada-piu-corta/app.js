@@ -127,7 +127,7 @@ function disegnaStrade() {
     '<p>Ancora nessuna: porta la linea fino all\'uscita.</p>';
   if (fuoco) box.querySelector(`[data-k="${fuoco}"]`).focus({ preventScroll: true });
   $('scelta').hidden = !!quesito && !finito;
-  $('btn-corta').hidden = finito;
+  $('btn-corta').hidden = finito || !!quesito;   // nella colonna non è più dentro #scelta
   $('btn-altra').hidden = finito || !!quesito;
 }
 function disegnaDomanda(avviso) {

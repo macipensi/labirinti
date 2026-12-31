@@ -272,8 +272,9 @@ function passoSingolo() {
 }
 
 /* ---------- Tastiera ---------- */
-document.querySelector('.game-col').addEventListener('keydown', function (ev) {
-  if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest('input, select')) return;
+/* Sul PC comandi e programma stanno nella colonna di destra (.col-decisioni, .col-stato): i tasti valgono anche lì, non sugli altri pulsanti. */
+document.querySelector('.play-layout').addEventListener('keydown', function (ev) {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest('input, select') || !ev.target.closest('.game-col, .col-decisioni, .col-stato')) return;
   const op = { ArrowUp: 'A', ArrowLeft: 'S', ArrowRight: 'D', r: 'R', R: 'R' }[ev.key];
   if (op) aggiungi(op);
   else if (ev.key === 'Backspace') togli();

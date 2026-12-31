@@ -148,7 +148,7 @@ function disegnaRichieste(e) {
     return `<li data-va="${va}"><span class="segno" aria-hidden="true">${segno}</span><span><span class="solo-voce">${detto}</span>${testoRichiesta(r.id)}</span></li>`;
   }).join('');
   $('legenda').hidden = !grado().vivo || finito;
-  $('fase').hidden = finito;
+  $('fase').hidden = $('btn-pronto').hidden = finito;   // nella colonna il pulsante non è dentro #fase
   $('conta').textContent = 'Muri messi: ' + muri.length;
 }
 function tutto() { const e = C.esamina(lab, tutti()); disegna(e); disegnaRichieste(e); salva(); }

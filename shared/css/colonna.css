@@ -1,0 +1,23 @@
+/* Labirinti – adattamenti al nuovo ordine della colonna di destra (nucleo, actions-zone.js). La classe .col-nuova c'è solo sul PC. */
+
+/* La riga dei comandi del robot resta vuota dopo che i pulsanti sono saliti nella colonna. */
+.esegui:not(:has(> *)) { display: none; }
+
+/* A schema concluso «Questa è la più corta», «La mappa è completa» e simili si nascondono: senza righine a vuoto in cima. */
+.col-nuova > .col-decisioni:not(:has(button:not([hidden]))) { display: none; }
+.side-panel.col-nuova > .col-decisioni:not(:has(button:not([hidden]))) ~ .col-blocco.col-stato,
+.side-panel.col-nuova > .col-decisioni:not(:has(button:not([hidden]))) ~ .col-stato:not(:has(> :not([hidden]):not(:empty))) ~ .col-blocco.col-tre { border-top: 0; padding-top: 0; }
+
+/* «Guida il robot»: «Togli» accanto alle istruzioni. */
+.col-nuova .col-stato:has(> #tavolozza) { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem .3rem; }
+.col-nuova .col-stato:has(> #tavolozza) > * { flex: 1 1 100%; min-width: 0; margin: 0; }
+/* Con il testo grande le istruzioni vanno a capo invece di stringersi. */
+.col-nuova .col-stato > #tavolozza { flex: 1 1 0; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr)); gap: .3rem; }
+.col-nuova .col-stato > #btn-del { flex: 0 0 auto; padding-inline: .45rem; font-size: .85rem; }
+.col-nuova #tavolozza .btn { padding-inline: .1rem; font-size: .8rem; }
+
+/* «Trova gli errori»: nella colonna stretta il nome della riga di correzione sta sopra i pulsanti. */
+.col-nuova .correggi { padding: .6rem; }
+.col-nuova .correggi__riga { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+.col-nuova .correggi__riga > span { grid-column: 1 / -1; }
+.col-nuova .correggi__riga .btn { flex-direction: column; gap: .1rem; }

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://macipensi.github.io/nucleo/v1/css/concludi.css">
   <link rel="stylesheet" href="../../shared/css/traccia.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/css/colonna.css">
 </head>
 <body data-root="../../" data-app="la-strada-piu-corta">
   <main class="container stack">
@@ -40,17 +41,17 @@
           <svg id="mappa" tabindex="0" role="application" aria-label="Labirinto. Usa le frecce per muoverti e la barra spaziatrice per segnare una casella."></svg>
         </div>
         <div id="voce" class="solo-voce" aria-live="polite"></div>
-        <div class="conteggio">
+        <div class="conteggio" data-colonna="stato">
           <p id="passi" data-pausa="nascondi"></p>
           <button id="btn-altra" type="button" class="btn">Traccia un'altra strada</button>
         </div>
         <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
-        <div id="scelta">
+        <div id="scelta" data-colonna="stato">
           <h2 id="titolo-strade">Le strade che hai trovato</h2>
           <div id="strade" data-pausa="nascondi" class="strade" role="group" aria-labelledby="titolo-strade"></div>
-          <button id="btn-corta" type="button" class="btn btn--primary">Questa è la più corta</button>
+          <button id="btn-corta" data-colonna="decisione" type="button" class="btn btn--primary">Questa è la più corta</button>
         </div>
-        <div id="domanda" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
+        <div id="domanda" data-colonna="stato" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
         <div class="topbar">
           <label for="level">Grado di difficoltà:</label>
           <select id="level" class="btn"></select>
