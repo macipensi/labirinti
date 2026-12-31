@@ -88,6 +88,7 @@ GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a bra
 - Impresa (7 × 7): lo spazio per il programma è quello della soluzione più breve trovata, più 2. Senza «Ripeti» non basta.
 - Leggenda (8 × 8): spazio della soluzione più 3 e una batteria fuori strada da prendere prima di uscire. Stesso patto d'ingresso.
 - Tre aiuti graduali (fin qui va bene?, dove guardare, quale istruzione serve); dopo il terzo si sblocca «Mostra la soluzione».
+- L'uscita è un varco nel muro accanto alla casella verde, senza freccia. Quando il robot arriva, sul bordo si apre un portale e il robot lo attraversa in 1,5 secondi, senza cambiare misura; intanto comandi e schema sono fermi, e la conclusione compare alla fine (`esci` in `mappa-robot.js`, comune a «Trova gli errori»). Con «Meno movimento» il robot sparisce senza animazione.
 - Quello che succede al robot si legge sotto la mappa (`#stato`); in `#feedback` vanno solo aiuti e conclusione, perché sul telefono il codice comune scorre la pagina fino a lì.
 
 ## Trova gli errori

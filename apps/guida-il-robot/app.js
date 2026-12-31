@@ -245,8 +245,13 @@ function unPasso() {
 function arrivo() {
   fermaTimer();
   const e = corsa.esito;
-  if (e === 'uscita') { dici('Il robot è arrivato all\'uscita.'); if (!finito) concludi(true); }
-  else if (e === 'muro') dici('Il robot si è fermato davanti a un muro, all\'istruzione ' + nomeIstruzione(corsa.i - 1) + '. Che cosa cambieresti?');
+  if (e === 'uscita') {
+    dici('Il robot è arrivato all\'uscita.');
+    disegnaProgramma();
+    disegno.esci(corsa.stato, function () { if (!finito) concludi(true); disegnaProgramma(); salva(); });
+    return;
+  }
+  if (e === 'muro') dici('Il robot si è fermato davanti a un muro, all\'istruzione ' + nomeIstruzione(corsa.i - 1) + '. Che cosa cambieresti?');
   else if (e === 'senza-batteria') dici('Il robot è all\'uscita, ma gli manca la batteria. Come può passare a prenderla?');
   else dici('Le istruzioni sono finite e il robot aspetta qui. Che cosa deve fare adesso?');
   disegnaProgramma(); salva();
