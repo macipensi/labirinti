@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://macipensi.github.io/nucleo/v1/css/avatar.css">
   <link rel="stylesheet" href="https://macipensi.github.io/nucleo/v1/css/concludi.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/css/colonna.css">
 </head>
 <body data-root="../../" data-app="dal-labirinto-alla-mappa">
   <main class="container stack">
@@ -48,12 +49,12 @@
           </div>
         </div>
         <div id="voce" class="solo-voce" aria-live="polite"></div>
-        <div id="fase" data-pausa="nascondi" class="fase">
+        <div id="fase" data-colonna="stato" data-pausa="nascondi" class="fase">
           <p id="consegna"></p>
-          <button id="btn-pronto" type="button" class="btn btn--primary"></button>
+          <button id="btn-pronto" data-colonna="decisione" type="button" class="btn btn--primary"></button>
         </div>
         <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
-        <div id="domanda" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
+        <div id="domanda" data-colonna="stato" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
         <div class="topbar">
           <label for="level">Grado di difficoltà:</label>
           <select id="level" class="btn"></select>

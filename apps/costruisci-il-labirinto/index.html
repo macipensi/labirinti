@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="https://macipensi.github.io/nucleo/v1/css/avatar.css">
   <link rel="stylesheet" href="https://macipensi.github.io/nucleo/v1/css/concludi.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/css/colonna.css">
 </head>
 <body data-root="../../" data-app="costruisci-il-labirinto">
   <main class="container stack">
@@ -41,13 +42,13 @@
           <svg id="griglia" tabindex="0" role="application" aria-label="Griglia da trasformare in labirinto. Muoviti con le frecce; Maiuscolo e una freccia mettono o tolgono il muro da quel lato."></svg>
         </div>
         <div id="voce" class="solo-voce" aria-live="polite"></div>
-        <div class="lavoro">
+        <div class="lavoro" data-colonna="stato">
           <h2 id="titolo-richieste">Il labirinto deve essere così</h2>
           <ul id="richieste" data-pausa="nascondi" class="richieste" aria-labelledby="titolo-richieste"></ul>
           <p id="legenda" data-pausa="nascondi" class="legenda" hidden><span><i class="campione campione--giro"></i> in un giro chiuso</span> <span><i class="campione campione--chiusa"></i> non ci si arriva</span></p>
           <div id="fase" class="fase">
             <p id="conta" data-pausa="nascondi"></p>
-            <button id="btn-pronto" type="button" class="btn btn--primary">Controlla il labirinto</button>
+            <button id="btn-pronto" data-colonna="decisione" type="button" class="btn btn--primary">Controlla il labirinto</button>
           </div>
         </div>
         <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>

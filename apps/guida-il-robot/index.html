@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://macipensi.github.io/nucleo/v1/css/concludi.css">
   <link rel="stylesheet" href="../../shared/css/robot.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/css/colonna.css">
 </head>
 <body data-root="../../" data-app="guida-il-robot">
   <main class="container stack">
@@ -41,17 +42,17 @@
         </div>
         <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
         <div id="voce" class="solo-voce"></div>
-        <div id="tavolozza" class="tavolozza" role="group" aria-label="Istruzioni da aggiungere"></div>
+        <div id="tavolozza" data-colonna="stato" class="tavolozza" role="group" aria-label="Istruzioni da aggiungere"></div>
         <div class="esegui" role="group" aria-label="Eseguire il programma">
-          <button id="btn-run" class="btn btn--primary"></button>
-          <button id="btn-step" class="btn">Un passo</button>
-          <button id="btn-del" class="btn">Togli</button>
+          <button id="btn-run" data-colonna="decisione" class="btn btn--primary"></button>
+          <button id="btn-step" data-colonna="decisione" class="btn">Un passo</button>
+          <button id="btn-del" data-colonna="stato" class="btn">Togli</button>
         </div>
-        <div>
+        <div data-colonna="stato">
           <div class="programma__testa"><h2 id="titolo-programma">Il tuo programma</h2><span id="spazio" data-pausa="nascondi"></span></div>
           <div id="programma" data-pausa="nascondi" class="programma" role="group" aria-labelledby="titolo-programma"></div>
         </div>
-        <div id="riquadro-soluzione" data-pausa="nascondi" hidden>
+        <div id="riquadro-soluzione" data-colonna="stato" data-pausa="nascondi" hidden>
           <div class="programma__testa"><h2 id="titolo-soluzione">Una soluzione</h2></div>
           <div id="soluzione" class="programma" role="group" aria-labelledby="titolo-soluzione"></div>
         </div>

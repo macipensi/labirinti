@@ -195,7 +195,7 @@ function disegnaDomanda() {
     '<div class="row">' + G.domanda(lab).scelte.map(n => `<button type="button" class="btn" data-n="${n}">${n}</button>`).join('') + '</div>';
 }
 function disegnaFase() {
-  $('fase').hidden = finito || s.fase === 'domanda';
+  $('fase').hidden = $('btn-pronto').hidden = finito || s.fase === 'domanda';   // nella colonna il pulsante non è dentro #fase
   $('consegna').innerHTML = s.fase === 'punti'
     ? '<strong>1. Segna i punti.</strong> Tocca nel labirinto i bivi e i vicoli ciechi. Segnati: ' + s.punti.length + '.'
     : '<strong>2. Collega i punti.</strong> Tocca due punti uniti da un corridoio. Collegamenti: ' + s.fatti.length + '.';
