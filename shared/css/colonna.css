@@ -3,11 +3,6 @@
 /* La riga dei comandi del robot resta vuota dopo che i pulsanti sono saliti nella colonna. */
 .esegui:not(:has(> *)) { display: none; }
 
-/* A schema concluso «Questa è la più corta», «La mappa è completa» e simili si nascondono: senza righine a vuoto in cima. */
-.col-nuova > .col-decisioni:not(:has(button:not([hidden]))) { display: none; }
-.side-panel.col-nuova > .col-decisioni:not(:has(button:not([hidden]))) ~ .col-blocco.col-stato,
-.side-panel.col-nuova > .col-decisioni:not(:has(button:not([hidden]))) ~ .col-stato:not(:has(> :not([hidden]):not(:empty))) ~ .col-blocco.col-tre { border-top: 0; padding-top: 0; }
-
 /* «Guida il robot»: «Togli» accanto alle istruzioni. */
 .col-nuova .col-stato:has(> #tavolozza) { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem .3rem; }
 .col-nuova .col-stato:has(> #tavolozza) > * { flex: 1 1 100%; min-width: 0; margin: 0; }
