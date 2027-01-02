@@ -26,11 +26,12 @@
         <summary><h2>Come si usa</h2></summary>
         <ul>
           <li><strong>Obiettivo:</strong> per capire un labirinto non servono tutte le caselle. Tieni solo i punti che contano e i collegamenti tra loro: è la sua mappa.</li>
-          <li><strong>1. Segnare i punti:</strong> sono i bivi, da cui partono almeno tre strade, e i vicoli ciechi. Entrata (E) e uscita (U) ci sono già. Tocca una casella per segnarla, toccala di nuovo per togliere il segno. Le curve non sono punti: lì non c'è niente da scegliere.</li>
-          <li><strong>2. Collegarli:</strong> tocca due punti uniti da un corridoio che non passa da altri punti. Puoi anche trascinare da un punto all'altro. Se li tocchi di nuovo il collegamento si toglie.</li>
-          <li><strong>3. Usare la mappa:</strong> alla fine c'è una domanda. In Leggenda un compagno ha disegnato la stessa mappa in un altro modo: riconosci i punti.</li>
+          <li><strong>1. Segnare i punti:</strong> sono i bivi, da cui partono almeno tre strade, e i vicoli ciechi. Entrata (E) e uscita (U) ci sono già. Tocca nel labirinto una casella per segnarla, toccala di nuovo per togliere il segno. Le curve non sono punti: lì non c'è niente da scegliere.</li>
+          <li><strong>2. Collegarli:</strong> ora c'è la mappa, grande. Tocca sulla mappa due punti uniti da un corridoio che non passa da altri punti. Puoi anche trascinare da un punto all'altro. Se li tocchi di nuovo il collegamento si toglie.</li>
+          <li><strong>Il labirinto</strong> resta accanto, piccolo: toccalo per ingrandirlo, poi tocca la mappa per tornare a collegare.</li>
+          <li><strong>3. Usare la mappa:</strong> alla fine c'è una domanda. In Leggenda un compagno ha disegnato la stessa mappa in un altro modo: scegli una lettera, mettila sul punto giusto e, quando hai finito, premi «Ho finito».</li>
           <li><strong>Sulla mappa</strong> non conta la forma delle linee né la loro lunghezza: conta solo chi è collegato con chi.</li>
-          <li><strong>Con la tastiera:</strong> nel labirinto muoviti con le frecce e usa la barra spaziatrice al posto del tocco.</li>
+          <li><strong>Con la tastiera:</strong> nel labirinto muoviti con le frecce; sulla mappa passa da un punto all'altro con il tasto Tab. La barra spaziatrice sta al posto del tocco.</li>
           <li>Puoi chiedere un aiuto quando vuoi: è una strategia come un'altra.</li>
         </ul>
       </details>
@@ -38,13 +39,15 @@
       <div class="game-col stack">
         <div id="board-wrap" class="board-wrap">
           <div id="coppia" class="coppia">
-            <figure>
+            <figure id="fig-labirinto">
               <figcaption id="titolo-sinistra">Il labirinto</figcaption>
               <svg id="labirinto" tabindex="0" role="application" aria-label="Labirinto. Usa le frecce per muoverti e la barra spaziatrice per segnare o scegliere una casella."></svg>
+              <button type="button" class="scambia"><span aria-hidden="true">⇄</span> Tocca per ingrandire<span class="solo-voce"> il labirinto</span></button>
             </figure>
-            <figure>
+            <figure id="fig-mappa" hidden>
               <figcaption id="titolo-destra">La mappa</figcaption>
               <svg id="mappa" role="group" aria-labelledby="titolo-destra"></svg>
+              <button type="button" class="scambia"><span aria-hidden="true">⇄</span> Tocca per ingrandire<span class="solo-voce"> la mappa</span></button>
             </figure>
           </div>
         </div>
