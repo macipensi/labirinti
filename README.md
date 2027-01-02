@@ -44,7 +44,7 @@ File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucle
 Sul PC (sopra gli 860 px) la suite usa il nuovo ordine della colonna di destra del nucleo (`colonna: true` in `suite.js`, [README del nucleo](https://github.com/macipensi/nucleo#colonna-di-destra-nuovo-ordine)).
 Dall'alto: il pulsante che decide o esegue (`data-colonna="decisione"`), lo stato e il lavoro (`data-colonna="stato"`), Annulla, Ricomincia e Fornisci aiuto, poi Mostra la soluzione e Cambia schema. Sul telefono non cambia nulla.
 
-- Un elemento spostato esce da `.game-col` e dal suo contenitore: se l'app nasconde il contenitore, deve nascondere anche lui (`#btn-corta`, `#btn-pronto`).
+- Un elemento spostato esce da `.game-col` e dal suo contenitore: se l'app nasconde il contenitore, deve nascondere anche lui (`#btn-corta`).
 - In «Guida il robot» i tasti valgono nella scheda dello schema e nei primi due gruppi della colonna.
 - Gli adattamenti di stile sono in `shared/css/colonna.css`, caricato da tutte le app: un'app nuova lo carica anche lei.
 
@@ -102,6 +102,7 @@ GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a bra
 ## Dal labirinto alla mappa
 
 - Il labirinto si riduce a punti (entrata, uscita, bivi, vicoli ciechi) e collegamenti (i corridoi tra due punti). Prima si segnano i punti, poi si collegano, infine si usa la mappa. Le curve non sono punti.
+- In cima alla colonna di destra (sul telefono sotto i disegni) c'è l'elenco delle tre fasi, con ✓ sulle fatte; sotto quella in corso stanno la consegna e il «?» che apre la spiegazione. Per questo qui `#btn-pronto` sta sotto l'elenco, non con `data-colonna="decisione"`.
 - Prima fase: c'è solo il labirinto. Dalla seconda la mappa è grande e il labirinto piccolo, e un tocco sul piccolo li scambia (al telefono stanno uno sopra l'altro). I punti si collegano sulla mappa.
 - «Ho segnato tutti i punti» e «La mappa è completa» dicono che tipo di cosa manca o è di troppo, non dove. Si può controllare quante volte si vuole.
 - Passeggiata (5 × 5, 6–9 punti): il corridoio di un collegamento giusto si colora. Sfida (6 × 6, 10–13 punti): non si colora. Impresa (7 × 7, 11–15 punti): tre giri chiusi. In questi gradi la domanda è quanti collegamenti servono, come minimo, dall'entrata all'uscita.

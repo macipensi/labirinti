@@ -52,9 +52,34 @@
           </div>
         </div>
         <div id="voce" class="solo-voce" aria-live="polite"></div>
+        <!-- Le tre fasi: consegna e spiegazione stanno sotto quella in corso (le sposta app.js). -->
         <div id="fase" data-colonna="stato" data-pausa="nascondi" class="fase">
+          <ol id="passi" class="passi" aria-label="Fasi">
+            <li class="passo">
+              <div class="passo__riga">
+                <span class="passo__segno" aria-hidden="true">1</span>
+                <span class="passo__nome">Segna i punti<span class="passo__fatta solo-voce">, fatta</span></span>
+                <button type="button" class="passo__chiedi" aria-expanded="false" aria-controls="spiega" aria-label="Spiegazione della fase «Segna i punti»" hidden>?</button>
+              </div>
+            </li>
+            <li class="passo">
+              <div class="passo__riga">
+                <span class="passo__segno" aria-hidden="true">2</span>
+                <span class="passo__nome">Collega i punti<span class="passo__fatta solo-voce">, fatta</span></span>
+                <button type="button" class="passo__chiedi" aria-expanded="false" aria-controls="spiega" aria-label="Spiegazione della fase «Collega i punti»" hidden>?</button>
+              </div>
+            </li>
+            <li class="passo">
+              <div class="passo__riga">
+                <span class="passo__segno" aria-hidden="true">3</span>
+                <span class="passo__nome">Usa la mappa<span class="passo__fatta solo-voce">, fatta</span></span>
+                <button type="button" class="passo__chiedi" aria-expanded="false" aria-controls="spiega" aria-label="Spiegazione della fase «Usa la mappa»" hidden>?</button>
+              </div>
+            </li>
+          </ol>
           <p id="consegna"></p>
-          <button id="btn-pronto" data-colonna="decisione" type="button" class="btn btn--primary"></button>
+          <p id="spiega" class="spiega" hidden></p>
+          <button id="btn-pronto" type="button" class="btn btn--primary"></button>
         </div>
         <p id="stato" data-pausa="nascondi" class="stato" role="status" aria-live="polite"></p>
         <div id="domanda" data-colonna="stato" data-pausa="nascondi" class="domanda" role="group" aria-labelledby="titolo-domanda" hidden></div>
