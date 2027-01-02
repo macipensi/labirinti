@@ -101,10 +101,11 @@ GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a bra
 
 ## Dal labirinto alla mappa
 
-- Il labirinto si riduce a punti (entrata, uscita, bivi, vicoli ciechi) e collegamenti (i corridoi tra due punti). Prima si segnano i punti, poi si collegano, infine si usa la mappa per rispondere a una domanda. Le curve non sono punti.
+- Il labirinto si riduce a punti (entrata, uscita, bivi, vicoli ciechi) e collegamenti (i corridoi tra due punti). Prima si segnano i punti, poi si collegano, infine si usa la mappa. Le curve non sono punti.
+- Prima fase: c'è solo il labirinto. Dalla seconda la mappa è grande e il labirinto piccolo, e un tocco sul piccolo li scambia (al telefono stanno uno sopra l'altro). I punti si collegano sulla mappa.
 - «Ho segnato tutti i punti» e «La mappa è completa» dicono che tipo di cosa manca o è di troppo, non dove. Si può controllare quante volte si vuole.
 - Passeggiata (5 × 5, 6–9 punti): il corridoio di un collegamento giusto si colora. Sfida (6 × 6, 10–13 punti): non si colora. Impresa (7 × 7, 11–15 punti): tre giri chiusi. In questi gradi la domanda è quanti collegamenti servono, come minimo, dall'entrata all'uscita.
-- Leggenda (8 × 8, 13–18 punti, quattro giri chiusi): si riconoscono tre punti nella stessa mappa disegnata in un altro modo. Il generatore sceglie solo punti che i collegamenti distinguono da tutti gli altri. Stesso patto d'ingresso.
+- Leggenda (8 × 8, 13–18 punti, quattro giri chiusi): si rimettono tre lettere sulla stessa mappa disegnata in un altro modo, e il controllo arriva solo con «Ho finito» (chi risolve chiude la prova). Il generatore sceglie solo punti che i collegamenti distinguono da tutti gli altri. Stesso patto d'ingresso.
 - **Cambiare il generatore o `GRADI` in `grafo.js` cambia gli schemi numerati.** Lo stesso vale per `scava` e `aggiungiAnelli` di `labirinto.js`.
 - Tre aiuti graduali in ogni fase (quanti, dove guardare, che cosa fare); dopo il terzo si sblocca «Mostra la soluzione».
 

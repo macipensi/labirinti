@@ -1,18 +1,30 @@
 /* Dal labirinto alla mappa – stili della sola app (gli altri sono nel nucleo) */
-/* Labirinto e mappa stanno affiancati: qui la scheda dello schema è più larga che nelle altre app. */
+/* In seconda fase mappa e labirinto stanno affiancati: qui la scheda dello schema è più larga che nelle altre app. */
 :root { --col-gioco: min(680px, max(600px, calc(100vh - 300px))); }
 .game-col { container-type: inline-size; }
 .coppia { display: grid; gap: .75rem; justify-items: center; }
-@container (min-width: 28rem) { .coppia { grid-template-columns: 1.25fr 1fr; align-items: start; } .coppia--altra { grid-template-columns: 1fr 1.4fr; } }
 .coppia figure { margin: 0; width: 100%; max-width: 23rem; }
+.coppia figure[hidden] { display: none; }
+/* Prima fase: il solo labirinto, più grande. */
+.coppia--sola figure { max-width: 26rem; }
+/* Seconda fase: la figura grande viene prima, quella piccola dopo. */
+.coppia--due figure { max-width: 24rem; order: -1; }
+.coppia--due figure.piccola { max-width: 13rem; order: 0; }
+.coppia--due .piccola svg { cursor: zoom-in; outline: 2px solid var(--brand-line); }
+.scambia { display: none; width: 100%; min-height: 2.75rem; border: 0; background: none; color: var(--text-soft); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.coppia--due .piccola .scambia { display: block; }
+@container (min-width: 28rem) {
+  .coppia--due { grid-template-columns: minmax(0, 24rem) minmax(0, 11rem); justify-content: center; align-items: start; }
+  .coppia--altra { grid-template-columns: 1fr 1.4fr; align-items: start; }
+}
 .coppia figcaption { font-weight: 700; text-align: center; margin-bottom: .2rem; }
 .coppia svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; border-radius: var(--radius-sm); }
 #labirinto { cursor: pointer; touch-action: manipulation; }
-#labirinto[data-fase="collegamenti"] { touch-action: none; }
 #labirinto:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #labirinto:not(:focus-visible) .cursore { display: none; }
 #mappa { background: var(--surface-2); }
-#mappa [data-p] { cursor: pointer; }
+#mappa[data-fase="collegamenti"] { touch-action: none; }
+#mappa [data-p][role="button"] { cursor: pointer; }
 #mappa [data-p]:focus { outline: none; }
 #mappa [data-p]:focus-visible .anello { stroke: var(--focus); }
 .coppia text { font-family: var(--font); font-weight: 700; }
@@ -25,6 +37,7 @@
 .domanda p { margin: 0; }
 .domanda .row { margin-top: .6rem; }
 .domanda .btn { min-width: 4.5rem; }
+.domanda .btn[aria-pressed="true"] { background: var(--brand-soft); border: 3px solid var(--brand); }
 .numero { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .numero label { font-weight: 600; }
 .numero input { width: 5.5rem; }

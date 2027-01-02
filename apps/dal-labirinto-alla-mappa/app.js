@@ -10,11 +10,12 @@ const APP = LL.apps.filter(a => a.id === APP_ID)[0];
 const fb = $('feedback'), vuoto = $('side-empty'), stato = $('stato'), voce = $('voce'), riquadro = $('domanda');
 
 /* s = ciò che «Annulla» riporta indietro: fase ('punti', 'collegamenti', 'domanda'), punti segnati dallo studente,
-   collegamenti fatti, presi = quanti punti ha già riconosciuto (Leggenda).
+   collegamenti fatti, lettere = in Leggenda, per ogni punto cercato, il punto della mappa del compagno che ha la sua lettera (o null).
    mosse = stati precedenti; scelto = primo punto di un collegamento; cursore = casella per la tastiera;
    faro = punto o casella con il cerchio tratteggiato (aiuti); passoAiuto = quanti aiuti (0-3) dall'ultima mossa;
-   aiutato = almeno un aiuto in questo schema; registrato = già contato nella sessione */
-let lab, s, mosse, scelto, cursore, faro, finito, svelato, passoAiuto, aiutato, registrato;
+   aiutato = almeno un aiuto in questo schema; registrato = già contato nella sessione;
+   lettera = quale lettera si sta mettendo (Leggenda); ingrandito = nella seconda fase si è scelto di vedere grande il labirinto */
+let lab, s, mosse, scelto, cursore, faro, finito, svelato, passoAiuto, aiutato, registrato, lettera, ingrandito, faseVista;
 
 function grado() { return G.GRADI[lab.grado]; }
 function estremo(c) { return c === lab.entrata || c === lab.uscita; }
@@ -25,17 +26,19 @@ function collegamenti(n) { return quanti(n, 'collegamento', 'collegamenti'); }
 function confronto() { return s.fase === 'punti' ? G.confronta(s.punti, daSegnare()) : G.confronta(s.fatti, lab.collegamenti); }
 /* Leggenda, domanda finale: a sinistra la mappa dello studente, a destra quella ridisegnata. */
 function riconosce() { return s.fase === 'domanda' && !!lab.altra && !svelato; }
-function cercato() { return lab.cercati[s.presi]; }
+/* Il posto della prima lettera che manca o è sbagliata; -1 se sono tutte giuste. */
+function daSistemare() { return lab.cercati.findIndex((c, i) => s.lettere[i] !== c); }
+function lettereVuote() { return (lab.cercati || []).map(() => null); }
 
 /* ---------- Schema e salvataggio ---------- */
 function apri(g, numero, salvato) {
   lab = salvato ? salvato.lab : G.crea(g, numero);
-  s = salvato ? salvato.stato : { fase: 'punti', punti: [], fatti: [], presi: 0 };
+  s = salvato ? salvato.stato : { fase: 'punti', punti: [], fatti: [], lettere: lettereVuote() };
   mosse = salvato ? salvato.history : [];
   finito = !!(salvato && salvato.finished); svelato = !!(salvato && salvato.svelato);
   aiutato = !!(salvato && salvato.helped); registrato = !!(salvato && salvato.recorded);
   passoAiuto = salvato && salvato.hintStep || 0;
-  scelto = faro = null; cursore = lab.entrata;
+  scelto = faro = faseVista = null; cursore = lab.entrata; lettera = 0; ingrandito = false;
   $('level').value = g; $('numero').value = numero;
   vuoto.textContent = 'Un labirinto ha tante caselle, ma solo in poche c\'è qualcosa da decidere. Quali?';
   dici('');
@@ -68,7 +71,11 @@ function leggi() {
     const v = LL.progress.loadGame(APP_ID);
     if (!v || !G.GRADI[v.level] || !numeroValido(v.numero)) return null;
     const l = G.crea(v.level, v.numero);
-    const buono = x => ['punti', 'collegamenti', 'domanda'].includes(x.fase) && Number.isInteger(x.presi) && x.presi >= 0 && x.presi <= (l.cercati || []).length &&
+    const posto = p => p === null || l.punti.includes(p) && p !== l.entrata && p !== l.uscita;
+    /* Le partite salvate prima delle lettere contavano solo quanti punti erano stati riconosciuti (`presi`). */
+    [v.stato].concat(v.history).forEach(x => { if (!x.lettere) x.lettere = (l.cercati || []).map((c, i) => (i < x.presi ? c : null)); delete x.presi; });
+    const buono = x => ['punti', 'collegamenti', 'domanda'].includes(x.fase) && x.lettere.length === (l.cercati || []).length && x.lettere.every(posto) &&
+      new Set(x.lettere.filter(p => p !== null)).size === x.lettere.filter(p => p !== null).length &&
       x.punti.every(c => Number.isInteger(c) && c >= 0 && c < l.n * l.n) && (x.fase === 'punti' || !G.confronta(x.punti, l.punti.filter(c => c !== l.entrata && c !== l.uscita)).mancano.length) &&
       x.fatti.every(k => { const e = G.estremi(k); return e.length === 2 && e.every(c => l.punti.includes(c)) && G.chiave(e[0], e[1]) === k; });
     return buono(v.stato) && v.history.every(buono) ? Object.assign({}, v, { lab: l }) : null;
@@ -168,26 +175,43 @@ function mettiMappa(svg, m) { svg.setAttribute('viewBox', m.viewBox); svg.innerH
 function disegni() {
   const n = lab.n, posti = {};
   [lab.entrata, lab.uscita].concat(s.punti).sort((a, b) => a - b).forEach(c => { posti[c] = [c % n + .5, Math.floor(c / n) + .5]; });
-  const mia = disegnaMappa(posti, n, n, s.fatti, p => (s.fase === 'punti' && !estremo(p) ? '' : lab.nomi[p]), false);
-  const altra = s.fase === 'domanda' && lab.altra && !svelato, sfida = riconosce() && !finito;
+  const altra = s.fase === 'domanda' && !!lab.altra && !svelato, sfida = riconosce() && !finito;
+  /* Prima fase: solo il labirinto. Poi uno grande (la mappa) e uno piccolo, che si scambiano. In Leggenda, alla fine, due grandi. */
+  const sola = s.fase === 'punti', due = !sola && !altra;
+  const usaMappa = !finito && (due && !ingrandito && s.fase === 'collegamenti' || sfida);
+  const mia = disegnaMappa(posti, n, n, s.fatti, p => (s.fase === 'punti' && !estremo(p) ? '' : lab.nomi[p]), usaMappa && !sfida);
   if (sfida) mettiMappa(svgLab, mia); else disegnaLabirinto();
   const a = document.activeElement, fuoco = a && svgMappa.contains(a) ? a.dataset.p : null;
   if (altra) {
-    const nomi = p => (finito || estremo(p) || lab.cercati.slice(0, s.presi).includes(p) ? lab.nomi[p] : '');
+    const nomi = p => { const i = s.lettere.indexOf(p); return finito || estremo(p) ? lab.nomi[p] : i < 0 ? '' : lab.nomi[lab.cercati[i]]; };
     mettiMappa(svgMappa, disegnaMappa(lab.altra.posti, lab.altra.larga, lab.altra.alta, lab.collegamenti, nomi, sfida));
-    if (fuoco && sfida) svgMappa.querySelector(`[data-p="${fuoco}"]`).focus({ preventScroll: true });
   } else mettiMappa(svgMappa, mia);
+  if (fuoco && usaMappa) svgMappa.querySelector(`[data-p="${fuoco}"]`).focus({ preventScroll: true });
   svgLab.dataset.fase = finito ? 'fine' : s.fase;
+  svgMappa.dataset.fase = usaMappa ? s.fase : 'fine';
+  svgLab.setAttribute('aria-label', 'Labirinto. Usa le frecce per muoverti' + (s.fase === 'punti' ? ' e la barra spaziatrice per segnare una casella.' : '.'));
   $('titolo-sinistra').textContent = sfida ? 'La tua mappa' : 'Il labirinto';
-  $('titolo-destra').textContent = sfida ? 'Mappa del compagno: dov\'è ' + lab.nomi[cercato()] + '?' : altra ? 'La mappa del compagno' : 'La mappa';
-  $('coppia').classList.toggle('coppia--altra', altra);
+  $('titolo-destra').textContent = altra ? 'La mappa del compagno' : 'La mappa';
+  $('coppia').className = 'coppia coppia--' + (sola ? 'sola' : altra ? 'altra' : 'due');
+  $('fig-mappa').hidden = sola;
+  $('fig-labirinto').classList.toggle('piccola', due && !ingrandito);
+  $('fig-mappa').classList.toggle('piccola', due && ingrandito);
+}
+/* Scambia grande e piccolo. Il fuoco va sul pulsante della figura che diventa piccola, per tornare indietro. */
+function scambia() {
+  ingrandito = !ingrandito; scelto = null;
+  dici(''); disegni();
+  $('coppia').querySelector('.piccola .scambia').focus({ preventScroll: true });
 }
 function disegnaDomanda() {
   riquadro.hidden = s.fase !== 'domanda' || finito;
   if (riquadro.hidden) { riquadro.innerHTML = ''; return; }
   if (lab.altra) {
-    riquadro.innerHTML = '<h2 id="titolo-domanda">La mappa è giusta. Dov\'è il punto ' + lab.nomi[cercato()] + '?</h2>' +
-      '<p>Un compagno ha disegnato la mappa dello stesso labirinto in un altro modo. Tocca il punto ' + lab.nomi[cercato()] + ' sulla sua (' + (s.presi + 1) + ' di ' + lab.cercati.length + ').</p>';
+    const a = document.activeElement, fuoco = a && riquadro.contains(a) ? a.dataset.lettera : null;
+    riquadro.innerHTML = '<h2 id="titolo-domanda">Rimetti le lettere sulla mappa del compagno.</h2>' +
+      '<p>Tocca un punto per mettere la lettera, toccalo di nuovo per toglierla. Quando hai finito, dichiaralo.</p>' +
+      '<div class="row">' + lab.cercati.map((c, i) => `<button type="button" class="btn" data-lettera="${i}" aria-pressed="${i === lettera}" aria-label="Lettera ${lab.nomi[c]}${s.lettere[i] === null ? '' : ', già messa'}">${lab.nomi[c]}${s.lettere[i] === null ? '' : ' ✓'}</button>`).join('') + '</div>';
+    if (fuoco) riquadro.querySelector(`[data-lettera="${fuoco}"]`).focus({ preventScroll: true });
     return;
   }
   riquadro.innerHTML = '<h2 id="titolo-domanda">La mappa è giusta. Ora usala.</h2>' +
@@ -195,13 +219,15 @@ function disegnaDomanda() {
     '<div class="row">' + G.domanda(lab).scelte.map(n => `<button type="button" class="btn" data-n="${n}">${n}</button>`).join('') + '</div>';
 }
 function disegnaFase() {
-  $('fase').hidden = $('btn-pronto').hidden = finito || s.fase === 'domanda';   // nella colonna il pulsante non è dentro #fase
+  const chiudi = riconosce() && !finito;
+  $('fase').hidden = $('btn-pronto').hidden = finito || s.fase === 'domanda' && !chiudi;   // nella colonna il pulsante non è dentro #fase
+  $('consegna').hidden = chiudi;
   $('consegna').innerHTML = s.fase === 'punti'
     ? '<strong>1. Segna i punti.</strong> Tocca nel labirinto i bivi e i vicoli ciechi. Segnati: ' + s.punti.length + '.'
-    : '<strong>2. Collega i punti.</strong> Tocca due punti uniti da un corridoio. Collegamenti: ' + s.fatti.length + '.';
-  $('btn-pronto').textContent = s.fase === 'punti' ? 'Ho segnato tutti i punti' : 'La mappa è completa';
+    : '<strong>2. Collega i punti.</strong> Tocca sulla mappa due punti uniti da un corridoio. Collegamenti: ' + s.fatti.length + '.';
+  $('btn-pronto').textContent = chiudi ? 'Ho finito' : s.fase === 'punti' ? 'Ho segnato tutti i punti' : 'La mappa è completa';
 }
-function tutto() { disegni(); disegnaDomanda(); disegnaFase(); salva(); }
+function tutto() { if (s.fase !== faseVista) { faseVista = s.fase; ingrandito = false; } disegni(); disegnaDomanda(); disegnaFase(); salva(); }
 
 /* ---------- Mosse ---------- */
 function ricorda() { mosse.push(JSON.parse(JSON.stringify(s))); if (mosse.length > 80) mosse.shift(); }
@@ -235,25 +261,34 @@ function tocca(c) {
   if (scelto === c) { scelto = null; dici(''); disegni(); return; }
   collega(scelto, c);
 }
-function riconosci(p) {
+/* Leggenda: mette la lettera scelta sul punto toccato; un punto che ne ha già una la perde. */
+function metti(p) {
   if (finito || !riconosce()) return;
-  const c = cercato(), nome = lab.nomi[c], qui = G.vicini(lab, p).length, la = G.vicini(lab, c).length;
-  if (p !== c) {
-    dici(estremo(p) ? 'Questa è già segnata: è ' + (p === lab.entrata ? 'l\'entrata' : 'l\'uscita') + '.'
-      : lab.cercati.slice(0, s.presi).includes(p) ? 'Questo punto l\'hai già riconosciuto: è ' + lab.nomi[p] + '.'
-      : qui !== la ? 'Da questo punto ' + partono(qui) + '. E da ' + nome + ', sulla tua mappa?'
-      : 'Il numero di collegamenti torna, ma i vicini no. Con quali punti è collegato ' + nome + '?');
-    return;
+  if (estremo(p)) { dici('Questa è già segnata: è ' + (p === lab.entrata ? 'l\'entrata' : 'l\'uscita') + '.'); return; }
+  ricorda();
+  const qui = s.lettere.indexOf(p);
+  if (qui >= 0) { s.lettere[qui] = null; lettera = qui; dici('Tolta la lettera ' + lab.nomi[lab.cercati[qui]] + '.'); }
+  else {
+    const nome = lab.nomi[lab.cercati[lettera]];
+    s.lettere[lettera] = p;
+    const libera = s.lettere.indexOf(null);
+    if (libera >= 0) lettera = libera;
+    dici('Hai messo la lettera ' + nome + '.');
   }
-  ricorda(); s.presi++; mossa();
-  if (s.presi === lab.cercati.length) { dici(''); concludi(true); }
-  else dici('Sì, è ' + nome + '. Ora cerca ' + lab.nomi[cercato()] + '.');
-  tutto();
+  mossa(); tutto();
+}
+/* «Ho finito»: solo adesso le lettere si controllano. */
+function finale() {
+  const mancano = s.lettere.filter(p => p === null).length;
+  if (mancano) { dici(mancano === 1 ? 'Manca ancora una lettera.' : 'Mancano ancora ' + mancano + ' lettere.'); return; }
+  if (daSistemare() >= 0) { dici('Almeno una lettera non è al posto giusto: controlla quanti collegamenti ha quel punto e con chi.'); return; }
+  dici(''); concludi(true); tutto();
 }
 
 /* ---------- Controllare e rispondere ---------- */
 function pronto() {
-  if (finito || s.fase === 'domanda') return;
+  if (finito) return;
+  if (s.fase === 'domanda') { if (riconosce()) finale(); return; }
   const { troppi, mancano } = confronto(), v = [];
   if (s.fase === 'punti') {
     if (troppi.length) v.push('Almeno un punto è di troppo: sta in un corridoio, dove si può solo andare avanti o tornare indietro. Anche le curve sono corridoi.');
@@ -267,7 +302,7 @@ function pronto() {
   ricorda(); scelto = null; mossa();
   if (s.fase === 'punti') {
     s.fase = 'collegamenti';
-    dici('Sono proprio questi: su ' + lab.n * lab.n + ' caselle ne contano ' + lab.punti.length + '. Ora ogni punto ha una lettera.');
+    dici('Sono proprio questi: su ' + lab.n * lab.n + ' caselle ne contano ' + lab.punti.length + '. Ora ogni punto ha una lettera: collegali sulla mappa.');
   } else { s.fase = 'domanda'; dici(''); }
   tutto();
   if (s.fase === 'domanda') {
@@ -292,36 +327,54 @@ function casella(ev) {
   const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svgLab.getScreenCTM().inverse()), k = Math.floor(p.x), r = Math.floor(p.y);
   return k < 0 || r < 0 || k >= lab.n || r >= lab.n ? null : r * lab.n + k;
 }
-/* Trascinando da un punto a un altro si collegano; altrimenti conta la casella in cui il gesto è cominciato. */
+/* Nel labirinto si segnano i punti; si collegano sulla mappa. La figura piccola serve solo a guardare e a scambiare. */
+function piccola(svg) { return svg.parentNode.classList.contains('piccola'); }
 let premuta = null;
 svgLab.addEventListener('pointerdown', ev => {
   premuta = null;
-  if (!ev.isPrimary || ev.button || finito || s.fase === 'domanda') return;
+  if (!ev.isPrimary || ev.button || finito || s.fase === 'domanda' || piccola(svgLab)) return;
   premuta = casella(ev);
-  if (s.fase === 'collegamenti') svgLab.setPointerCapture(ev.pointerId);
 });
 svgLab.addEventListener('pointerup', ev => {
   const a = premuta, b = casella(ev);
   premuta = null;
   if (a === null || finito) return;
   cursore = a;
-  if (a === b) tocca(a);
-  else if (s.fase === 'collegamenti' && b !== null && lab.punti.includes(a) && lab.punti.includes(b)) collega(a, b);
+  if (a !== b) return;
+  if (s.fase === 'punti') segna(a); else dici('I punti si collegano sulla mappa.');
 });
 svgLab.addEventListener('pointercancel', () => { premuta = null; });
+/* Sulla mappa si tocca un punto e poi l'altro, oppure si trascina dall'uno all'altro. */
+function puntoSotto(ev) {
+  const e = document.elementFromPoint(ev.clientX, ev.clientY), g = e && svgMappa.contains(e) && e.closest('[data-p]');
+  return g ? Number(g.dataset.p) : null;
+}
+let presa = null;
+svgMappa.addEventListener('pointerdown', ev => {
+  presa = null;
+  if (!ev.isPrimary || ev.button || finito || s.fase !== 'collegamenti' || piccola(svgMappa)) return;
+  presa = puntoSotto(ev);
+});
+svgMappa.addEventListener('pointerup', ev => {
+  const a = presa, b = puntoSotto(ev);
+  presa = null;
+  if (a === null || b === null || finito) return;
+  if (a === b) tocca(a); else collega(a, b);
+});
+svgMappa.addEventListener('pointercancel', () => { presa = null; });
 svgMappa.addEventListener('click', ev => {
   const g = ev.target.closest('[data-p]');
-  if (!g || finito) return;
-  const p = Number(g.dataset.p);
-  if (s.fase === 'domanda') riconosci(p); else if (s.fase === 'collegamenti') tocca(p);
-  else dici('In questa fase si lavora sul labirinto: tocca lì le caselle.');
+  if (g && s.fase === 'domanda') metti(Number(g.dataset.p));
 });
 svgMappa.addEventListener('keydown', ev => {
   const g = ev.target.closest('[data-p]');
   if (!g || (ev.key !== 'Enter' && ev.key !== ' ')) return;
   ev.preventDefault();
-  riconosci(Number(g.dataset.p));
+  if (s.fase === 'domanda') metti(Number(g.dataset.p)); else tocca(Number(g.dataset.p));
 });
+['fig-labirinto', 'fig-mappa'].forEach(id => $(id).addEventListener('click', ev => {
+  if ($(id).classList.contains('piccola') && ev.target.closest('svg, .scambia')) scambia();
+}));
 function racconta() {
   const n = lab.n, c = cursore, nome = estremo(c) || (s.fase !== 'punti' && lab.punti.includes(c)) ? lab.nomi[c] : '';
   const versi = lab.aperte[c].map(x => x === c - n ? 'su' : x === c + n ? 'giù' : x === c + 1 ? 'destra' : 'sinistra');
@@ -331,15 +384,20 @@ function racconta() {
 svgLab.addEventListener('keydown', ev => {
   if (ev.ctrlKey || ev.metaKey || ev.altKey || riconosce() && !finito) return;
   const n = lab.n, k = cursore % n, r = Math.floor(cursore / n);
-  if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); tocca(cursore); return; }
+  if (ev.key === ' ' || ev.key === 'Enter') {
+    ev.preventDefault();
+    if (s.fase === 'punti') tocca(cursore); else dici('I punti si collegano sulla mappa.');
+    return;
+  }
   const d = { ArrowUp: r > 0 && -n, ArrowDown: r < n - 1 && n, ArrowLeft: k > 0 && -1, ArrowRight: k < n - 1 && 1 }[ev.key];
   if (d === undefined) return;
   ev.preventDefault();
   if (d) { cursore += d; disegni(); racconta(); }
 });
 riquadro.addEventListener('click', ev => {
-  const b = ev.target.closest('[data-n]');
+  const b = ev.target.closest('[data-n]'), l = ev.target.closest('[data-lettera]');
   if (b) rispondi(Number(b.dataset.n));
+  if (l) { lettera = Number(l.dataset.lettera); disegnaDomanda(); }
 });
 $('btn-pronto').addEventListener('click', pronto);
 
@@ -376,11 +434,13 @@ function aiutoDomanda(passo) {
       : passo === 2 ? 'una via con meno collegamenti possibile comincia da E e va a ' + lab.nomi[v[1]] + '.'
       : 'segui questa via e conta i passaggi: ' + v.map(p => lab.nomi[p]).join(', ') + '.';
   }
-  const c = cercato(), nome = lab.nomi[c], v = G.vicini(lab, c);
-  if (passo === 1) return 'non guardare la posizione. Da ' + nome + ' ' + partono(v.length) + ': quali punti senza lettera sulla mappa del compagno ne hanno altrettanti?';
+  const i = daSistemare();
+  if (i < 0) return 'le lettere sono al posto giusto: premi «Ho finito».';
+  const c = lab.cercati[i], nome = lab.nomi[c], v = G.vicini(lab, c);
+  if (passo === 1) return 'non guardare la posizione. Da ' + nome + ' ' + partono(v.length) + ': quali punti sulla mappa del compagno ne hanno altrettanti?';
   if (passo === 2) return 'per andare da E a ' + nome + ' servono come minimo ' + collegamenti(G.distanze(lab)[c]) + ', e ' + nome + ' è collegato con ' + v.map(p => lab.nomi[p]).join(', ') + '.';
-  faro = c;
-  return 'sulla mappa del compagno ' + nome + ' è il punto con il cerchio tratteggiato. Controlla i suoi collegamenti, poi toccalo.';
+  faro = c; lettera = i;
+  return 'sulla mappa del compagno ' + nome + ' è il punto con il cerchio tratteggiato. Controlla i suoi collegamenti, poi mettici la lettera.';
 }
 function aiuto() {
   if (finito) return;
@@ -403,7 +463,7 @@ function chiediSoluzione() {
   si.addEventListener('click', () => {
     d.close(); dici('');
     svelato = aiutato = true;
-    s = { fase: 'domanda', punti: daSegnare(), fatti: lab.collegamenti.slice(), presi: 0 };
+    s = { fase: 'domanda', punti: daSegnare(), fatti: lab.collegamenti.slice(), lettere: lettereVuote() };
     LL.actions.solution(true); concludi(false); tutto();
   });
 }
