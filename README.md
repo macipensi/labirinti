@@ -44,6 +44,7 @@ File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucle
 Sul PC (sopra gli 860 px) la suite usa il nuovo ordine della colonna di destra del nucleo (`colonna: true` in `suite.js`, [README del nucleo](https://github.com/macipensi/nucleo#colonna-di-destra-nuovo-ordine)).
 Dall'alto: il pulsante che decide o esegue (`data-colonna="decisione"`), lo stato e il lavoro (`data-colonna="stato"`), Annulla, Ricomincia e Fornisci aiuto, poi Mostra la soluzione e Cambia schema. Sul telefono non cambia nulla.
 
+- Sul PC anche i messaggi sulle mosse (`#stato`) stanno nella colonna, sotto Annulla, Ricomincia e Fornisci aiuto, sopra `#feedback`: li sposta `shared/js/messaggi-destra.js`. Sul telefono restano sotto lo schema, perché il codice comune scorre la pagina fino a `#feedback`: in `#feedback` vanno solo aiuti e conclusione. Un'app nuova con `#stato` carica lo script prima di `app.js`.
 - Un elemento spostato esce da `.game-col` e dal suo contenitore: se l'app nasconde il contenitore, deve nascondere anche lui (`#btn-corta`).
 - In «Guida il robot» i tasti valgono nella scheda dello schema e nei primi due gruppi della colonna.
 - Gli adattamenti di stile sono in `shared/css/colonna.css`, caricato da tutte le app: un'app nuova lo carica anche lei.
@@ -89,7 +90,7 @@ GitHub Pages, come Logica Lab: Settings → Pages → Source «Deploy from a bra
 - Leggenda (8 × 8): spazio della soluzione più 3 e una batteria fuori strada da prendere prima di uscire. Stesso patto d'ingresso.
 - Tre aiuti graduali (fin qui va bene?, dove guardare, quale istruzione serve); dopo il terzo si sblocca «Mostra la soluzione».
 - L'uscita è un varco nel muro accanto alla casella verde, senza freccia. Quando il robot arriva, sul bordo si apre un portale e il robot lo attraversa in 1,5 secondi, senza cambiare misura; intanto comandi e schema sono fermi, e la conclusione compare alla fine (`esci` in `mappa-robot.js`, comune a «Trova gli errori»). Con «Meno movimento» il robot sparisce senza animazione.
-- Quello che succede al robot si legge sotto la mappa (`#stato`); in `#feedback` vanno solo aiuti e conclusione, perché sul telefono il codice comune scorre la pagina fino a lì.
+- Quello che succede al robot si scrive in `#stato`, aiuti e conclusione in `#feedback` (vedi «Colonna di destra»).
 
 ## Trova gli errori
 
