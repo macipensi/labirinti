@@ -218,16 +218,46 @@ function disegnaDomanda() {
     '<p>Guarda solo la mappa: quanti collegamenti servono, come minimo, per andare da E a U?</p>' +
     '<div class="row">' + G.domanda(lab).scelte.map(n => `<button type="button" class="btn" data-n="${n}">${n}</button>`).join('') + '</div>';
 }
+/* L'elenco delle tre fasi: ✓ sulle fatte, evidenziata quella in corso, con sotto la consegna e la spiegazione del «?».
+   A schema risolto sono tutte fatte; con la soluzione mostrata l'elenco sparisce, perché non le ha fatte chi risolve. */
+const FASI = ['punti', 'collegamenti', 'domanda'];
+function spiegazione() {
+  if (s.fase === 'punti') return 'Nel labirinto scegli i soli punti che contano: bivi e vicoli ciechi.';
+  if (s.fase === 'collegamenti') return 'Sulla mappa unisci i punti collegati da un corridoio. Il labirinto resta accanto per controllare.';
+  return lab.altra
+    ? 'Le due mappe sono la stessa, disegnata in due modi: per ritrovare una lettera guarda quanti collegamenti ha il punto e con chi, non dove sta.'
+    : 'La mappa è finita: rispondi guardando chi è collegato con chi, senza contare le caselle.';
+}
+function apriSpiega(aperta) {
+  $('spiega').hidden = !aperta;
+  document.querySelectorAll('.passo__chiedi').forEach(b => { b.setAttribute('aria-expanded', aperta); b.textContent = aperta ? '×' : '?'; });
+}
+function disegnaPassi() {
+  const ora = finito ? FASI.length : FASI.indexOf(s.fase);
+  document.querySelectorAll('.passo').forEach((li, i) => {
+    li.classList.toggle('passo--fatto', i < ora);
+    li.classList.toggle('passo--ora', i === ora);
+    if (i === ora) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    li.querySelector('.passo__segno').textContent = i < ora ? '✓' : i + 1;
+    li.querySelector('.passo__fatta').hidden = i >= ora;
+    li.querySelector('.passo__chiedi').hidden = i !== ora;
+    if (i === ora && !li.contains($('consegna'))) li.append($('consegna'), $('spiega'));
+  });
+}
 function disegnaFase() {
   const chiudi = riconosce() && !finito;
-  $('fase').hidden = $('btn-pronto').hidden = finito || s.fase === 'domanda' && !chiudi;   // nella colonna il pulsante non è dentro #fase
-  $('consegna').hidden = chiudi;
-  $('consegna').innerHTML = s.fase === 'punti'
-    ? '<strong>1. Segna i punti.</strong> Tocca nel labirinto i bivi e i vicoli ciechi. Segnati: ' + s.punti.length + '.'
-    : '<strong>2. Collega i punti.</strong> Tocca sulla mappa due punti uniti da un corridoio. Collegamenti: ' + s.fatti.length + '.';
+  $('fase').hidden = svelato;
+  disegnaPassi();
+  $('btn-pronto').hidden = finito || s.fase === 'domanda' && !chiudi;
+  $('consegna').hidden = finito || s.fase === 'domanda';
+  $('consegna').textContent = s.fase === 'punti'
+    ? 'Tocca nel labirinto i bivi e i vicoli ciechi. Segnati: ' + s.punti.length + '.'
+    : 'Tocca sulla mappa due punti uniti da un corridoio. Collegamenti: ' + s.fatti.length + '.';
+  $('spiega').textContent = spiegazione();
+  if (finito) apriSpiega(false);
   $('btn-pronto').textContent = chiudi ? 'Ho finito' : s.fase === 'punti' ? 'Ho segnato tutti i punti' : 'La mappa è completa';
 }
-function tutto() { if (s.fase !== faseVista) { faseVista = s.fase; ingrandito = false; } disegni(); disegnaDomanda(); disegnaFase(); salva(); }
+function tutto() { if (s.fase !== faseVista) { faseVista = s.fase; ingrandito = false; apriSpiega(false); } disegni(); disegnaDomanda(); disegnaFase(); salva(); }
 
 /* ---------- Mosse ---------- */
 function ricorda() { mosse.push(JSON.parse(JSON.stringify(s))); if (mosse.length > 80) mosse.shift(); }
@@ -400,6 +430,7 @@ riquadro.addEventListener('click', ev => {
   if (l) { lettera = Number(l.dataset.lettera); disegnaDomanda(); }
 });
 $('btn-pronto').addEventListener('click', pronto);
+$('passi').addEventListener('click', ev => { if (ev.target.closest('.passo__chiedi')) apriSpiega($('spiega').hidden); });
 
 /* ---------- Pulsanti ----------
    Quando un pulsante delle zone comuni non si può usare lo decide e lo spiega actions-zone.js: il clic non arriva qui. */

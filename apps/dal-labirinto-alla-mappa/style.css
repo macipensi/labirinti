@@ -28,9 +28,20 @@
 #mappa [data-p]:focus { outline: none; }
 #mappa [data-p]:focus-visible .anello { stroke: var(--focus); }
 .coppia text { font-family: var(--font); font-weight: 700; }
-.fase { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
-.fase[hidden] { display: none; }
-.fase p { margin: 0; flex: 1 1 14rem; }
+.fase { display: flex; flex-direction: column; gap: .75rem; }
+.fase[hidden], .fase [hidden] { display: none; }
+.passi { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.passo { padding: .3rem .4rem; border-radius: var(--radius-sm); color: var(--text-soft); font-weight: 700; }
+.passo--ora { background: var(--brand-soft); color: var(--text); outline: 1px solid var(--brand-line); outline-offset: -1px; }
+.passo__riga { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; }
+.passo__segno { flex: 0 0 auto; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 2px solid var(--brand-line); border-radius: 50%; font-size: .85rem; }
+.passo--fatto .passo__segno { border-color: var(--brand); color: var(--brand); }
+.passo--ora .passo__segno { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+.passo__nome { flex: 1; }
+.passo__chiedi { flex: 0 0 auto; width: 2.25rem; height: 2.25rem; margin: -.25rem 0; border: 2px solid var(--brand); border-radius: 50%; background: var(--surface); color: var(--brand); font: inherit; font-weight: 700; cursor: pointer; }
+.passo__chiedi:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.passo p { margin: .3rem 0 0 2.1rem; font-weight: 400; color: var(--text); }
+.passo .spiega { padding: .45rem .55rem; border: 2px solid var(--brand); border-radius: var(--radius-sm); background: var(--surface); }
 .stato { margin: 0; min-height: 3em; }
 .domanda { padding: .75rem; border: 2px solid var(--hint); border-radius: var(--radius-sm); }
 .domanda h2 { font-size: 1rem; margin: 0 0 .35rem; }
