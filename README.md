@@ -34,6 +34,7 @@ L'identità della suite è in `shared/js/suite.js`.
 Dal 29 dicembre 2026 Labirinti usa la lezione **comune a tutte le suite**: una chiave, un avatar, una chiusura («Concludi lezione»), un resoconto di lezione.
 File, archivio (`palestra.*`) e ordine di caricamento sono nel [README del nucleo, «Lezione comune»](https://github.com/macipensi/nucleo#lezione-comune). Qui ci sono solo `lezioneComune: true` in `suite.js` e i file caricati nelle pagine.
 
+- Con `concludiSchede: true` in `suite.js` «Concludi lezione» è a schede e i resoconti, di lezione e di sessione, sono una striscia PNG senza PDF né QR ([README del nucleo](https://github.com/macipensi/nucleo#concludi-lezione-a-schede-e-resoconto-a-striscia)). Nella striscia ogni app è indicata dalla sua `icon` di `apps.js`: la suite non ha ancora loghi.
 - La `chiave` resta `labirinti`: sessioni, partite e impostazioni della suite sono ancora separate. Alla prima apertura dopo il passaggio si cancellano sessioni e partite di prima; le impostazioni restano.
 - Un'app nuova carica gli stessi file, nello stesso ordine, e prima di essere pubblicata ha la sua sigla in `suite-elenco.js`, nel nucleo.
 - Il patto della Leggenda conta solo le sessioni della lezione in corso.

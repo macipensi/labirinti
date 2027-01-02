@@ -8,6 +8,7 @@ LogicaLab.suite = {
   chiaveFile: 'labirinti',
   lezioneComune: true,          // la lezione è una sola per tutte le suite (README del nucleo, «Lezione comune»)
   colonna: true,                // nuovo ordine della colonna di destra sul PC (README del nucleo)
+  concludiSchede: true,         // «Concludi lezione» a schede e resoconto a striscia (README del nucleo)
   logo: null,
   esempio: { titolo: 'Guida il robot', pulsante: 'Avvia' }
 };
